@@ -41,9 +41,8 @@ export default function MealsPage() {
     try {
       const response = await apiClient.get<{ macros: MacroResult }>('/api/profile/macros');
       setTargetMacros(response.macros);
-    } catch (err) {
+    } catch {
       // Macros are optional, so we don't show an error
-      console.log('Could not fetch macros:', err);
     }
   };
 
